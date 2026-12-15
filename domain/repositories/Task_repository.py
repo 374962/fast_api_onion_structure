@@ -2,10 +2,6 @@ from abc import ABC,abstractmethod
 
 class Task_repository(ABC):
 
-
-
-
-
     @abstractmethod
     def get_all_tasks(self):
         pass
@@ -22,7 +18,7 @@ class Task_repository(ABC):
 
 
     @abstractmethod
-    def update_task(self,id_task: int,name: str | None,pomodoro_count: int | None):
+    def patch_task(self,id_task: int,name: str | None,pomodoro_count: int | None):
         pass
 
 
