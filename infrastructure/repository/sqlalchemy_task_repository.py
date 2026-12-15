@@ -1,5 +1,5 @@
 from sqlalchemy import select,delete,update,insert
-from domain.repositories import Task_repository
+from domain.repositories.Task_repository import Task_repository
 from domain.entities.Task import Task
 from infrastructure.database.model import Task_model
 
