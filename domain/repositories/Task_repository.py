@@ -12,7 +12,7 @@ class Task_repository(ABC):
 
 
     @abstractmethod
-    def get_task_by_id(self,id: int):
+    def get_task_by_id(self,id_task: int):
         pass
 
 
@@ -22,11 +22,11 @@ class Task_repository(ABC):
 
 
     @abstractmethod
-    def update_task(self,id: int,name: str | None,pomodoro_count: int | None):
+    def update_task(self,id_task: int,name: str | None,pomodoro_count: int | None):
         pass
 
 
     @abstractmethod
-    def delete_task(self,id: int):
+    def delete_task(self,id_task: int):
         pass
 
