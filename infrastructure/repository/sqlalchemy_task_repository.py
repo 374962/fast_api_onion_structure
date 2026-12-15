@@ -46,12 +46,18 @@ class Sqlalchemy_task_repository(Task_repository):
 
         inserts_id = self.session.execute(req).scalar_one()
 
+        self.session.commit()
+
         return self.get_task_by_id(inserts_id)
 
 
 
-    def patch_task(self,id_task: int,name: str | None,pomodoro_count: int | None) ->Task:
+    def patch_task(self,id_task: int,name: str | None,pomodoro_count: int | None) -> Task | None:
         t_old = self.get_task_by_id(id_task)
+
+        if t_old is None:
+            return None
+        
         t = Task_model()
         t.id_task = id_task
         if name is None:
@@ -68,6 +74,8 @@ class Sqlalchemy_task_repository(Task_repository):
 
         self.session.execute(req)
 
+        self.session.commit()
+
         return Task(
             id_task = t.id_task,
             name = t.name,
@@ -77,12 +85,16 @@ class Sqlalchemy_task_repository(Task_repository):
         
 
 
-    def delete_task(self,id_task: int):
+    def delete_task(self,id_task: int) -> Task | None:
         deleted_task = self.get_task_by_id(id_task)
+        if deleted_task is None:
+            return None
 
         req = delete(Task_model).where(Task_model.id_task == id_task)
 
         self.session.execute(req)
+
+        self.session.commit()
 
         return deleted_task
 
