@@ -1,4 +1,4 @@
-class Task():
+class Task:
     
     def __init__(self,
                 id: int | None,
