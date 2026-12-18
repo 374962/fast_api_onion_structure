@@ -3,7 +3,7 @@ from presentation.api.routers.task import router as task
 
 
 
-app = FastAPI()
+app = FastAPI(docs_url = "/",openapi_url = "/oapi.json")
 
 
 
