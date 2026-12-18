@@ -1,4 +1,4 @@
-from infrastructure.repository.sqlalchemy_task_repository import Sqlalchemy_task_repository
+from infrastructure.repository.implementation import Sqlalchemy_task_repository
 from infrastructure.database.database import session_db
 
 def get_task_repository():
