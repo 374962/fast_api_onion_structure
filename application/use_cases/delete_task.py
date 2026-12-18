@@ -1,4 +1,4 @@
-class Delete_task():
+class Delete_task:
 
     def __init__(self,repository):
         self.repository = repository

@@ -2,7 +2,7 @@ from fastapi import APIRouter,Depends
 from application.use_cases import Get_task_by_id,Get_all_tasks,Create_task,Patch_task,Delete_task
 from fastapi import HTTPException
 from infrastructure.dependencies import get_task_repository
-from presentation.api.schemas.pydantic_task import Task_pydantic
+from presentation.api.schemas.model_task import Task_pydantic
 
 
 router = APIRouter(prefix = "/tasks")
